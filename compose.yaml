@@ -1,0 +1,22 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: taskflow-api:local
+    environment:
+      APP_ENV: docker
+      APP_VERSION: local
+
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    image: taskflow-web:local
+    ports:
+      - "3000:8080"
+    environment:
+      API_URL: http://api:8080
+    depends_on:
+      api:
+        condition: service_healthy
