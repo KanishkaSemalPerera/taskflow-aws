@@ -1,0 +1,37 @@
+@import 'tailwindcss';
+
+/* Dark mode is controlled by a class on <html>, see hooks/useTheme.ts. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  :root.dark {
+    color-scheme: dark;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-indigo-500;
+  }
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-lg border border-slate-400 bg-white px-3 py-2 text-slate-900 placeholder:text-slate-500 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400;
+  }
+  .btn {
+    @apply rounded-lg px-3 py-1.5 text-sm font-medium transition-colors disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply bg-indigo-600 text-white hover:bg-indigo-700;
+  }
+  .btn-danger {
+    @apply bg-red-600 text-white hover:bg-red-700;
+  }
+  .btn-quiet {
+    @apply text-slate-700 hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-slate-700;
+  }
+}
