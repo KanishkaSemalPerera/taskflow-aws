@@ -1,0 +1,12 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: taskflow-aws
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      # lets the browser reach the web NodePort service on localhost:30100
+      - containerPort: 30100
+        hostPort: 30100
+        protocol: TCP
+  - role: worker
+  - role: worker

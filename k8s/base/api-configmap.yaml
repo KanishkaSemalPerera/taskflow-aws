@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: api-config
+data:
+  APP_ENV: k8s-local
+  APP_VERSION: local
+  LOG_LEVEL: info
